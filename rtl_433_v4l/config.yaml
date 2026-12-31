@@ -1,0 +1,37 @@
+name: "rtl_433 (RTL-SDR Blog V4L)"
+version: "1.0.0"
+slug: "rtl_433_v4l"
+description: "rtl_433 compiled with RTL-SDR Blog V1.4.1 driver (V4L / R828S & V4 / R828D support)"
+url: "https://github.com/CollinJ/ha-rtl433-v4l"
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+services:
+  - mqtt:want
+usb: true
+udev: true
+options:
+  frequency: "433.92M"
+  protocols: ""
+  log_output: true
+  disable_tpms: true
+  retain: true
+  extra_args: ""
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_user: ""
+  mqtt_password: ""
+schema:
+  frequency: str
+  protocols: "str?"
+  log_output: bool
+  disable_tpms: bool
+  retain: bool
+  extra_args: "str?"
+  mqtt_host: "str?"
+  mqtt_port: port
+  mqtt_user: "str?"
+  mqtt_password: "password?"
